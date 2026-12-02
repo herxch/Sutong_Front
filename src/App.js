@@ -3,20 +3,22 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import ErrorBoundary from "./components/ui/ErrorBoundary";
 import PageLoader from "./components/ui/PageLoader";
 import BackToTop from "./components/ui/BackToTop";
-import LegacyCatalogRedirect from "./components/pages/LegacyCatalogRedirect";
 
 const MainPage = lazy(() => import("./components/pages/MainPage"));
 const AboutPage = lazy(() => import("./components/pages/AboutPage"));
-const CatalogPage = lazy(() => import("./components/pages/CatalogPage"));
 const CareersPage = lazy(() => import("./components/pages/CareersPage"));
 const NewsPage = lazy(() => import("./components/pages/NewsPage"));
 const ContactPage = lazy(() => import("./components/pages/ContactPage"));
-const BrochurePage = lazy(() => import("./components/pages/BrochurePage"));
 const WarrantyPage = lazy(() => import("./components/pages/WarrantyPage"));
 const WarrantyDocPage = lazy(() =>
   import("./components/pages/WarrantyDocPage")
 );
 
+// The catalog and brochures (/catalog, /catalog/:slug, /brochures/:id) are
+// withdrawn from 2026-12-01 while management decides who may see them; their
+// files sit in _withdrawn/brochures, outside public/, so nothing serves them.
+// Old links fall through to the home page below. Reverting the withdrawal
+// commit puts all of it back.
 const App = () => (
   <ErrorBoundary>
     <BrowserRouter>
@@ -24,13 +26,9 @@ const App = () => (
         <Routes>
           <Route path="/" element={<MainPage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/catalog" element={<CatalogPage />} />
-          {/* catalog.sutongctr.com/<slug> lands here; see config/legacyCatalog.js */}
-          <Route path="/catalog/:slug" element={<LegacyCatalogRedirect />} />
           <Route path="/careers" element={<CareersPage />} />
           <Route path="/news" element={<NewsPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/brochures/:id" element={<BrochurePage />} />
           <Route path="/warranty" element={<WarrantyPage />} />
           <Route path="/warranty/:id" element={<WarrantyDocPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

@@ -35,12 +35,7 @@ const STATIC_ROUTES = [
     description:
       "Founded in 1993, Sutong Tire Resources sources globally and distributes from Brookshire TX, Anderson IN and Vaughan ON.",
   },
-  {
-    route: "/catalog",
-    title: `Tire Catalog & Brochures — ${BRAND}`,
-    description:
-      "Browse brochures for Synergy, Long March, Super Cargo, RoadOne, Hemisphere, Hi-Run, Caraway and Wolf Pack — medium truck, trailer, passenger, L&G, ATV/UTV and tube.",
-  },
+  // /catalog withdrawn 2026-12-01 with the brochures; see src/App.js.
   {
     route: "/careers",
     title: `Careers — ${BRAND}`,

@@ -34,7 +34,6 @@ const Brands = () => (
           key={brand.id}
           name={brand.name}
           logo={brand.logo}
-          url="/catalog"
           id={brand.id}
         />
       ))}

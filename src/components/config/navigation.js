@@ -3,7 +3,6 @@
 // `footerName` overrides `name` when rendered inside the footer.
 export const NAV_LINKS = [
   { name: "About", to: "/about" },
-  { name: "Catalog", to: "/catalog" },
   { name: "Careers", to: "/careers" },
   { name: "News", to: "/news" },
   {
