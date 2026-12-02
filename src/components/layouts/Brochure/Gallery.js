@@ -1,8 +1,6 @@
 import { useEffect } from "react";
 import styles from "./Gallery.module.css";
 
-const PUBLIC = process.env.PUBLIC_URL || "";
-
 export const formatMB = (bytes) => {
   const mb = bytes / 1e6;
   return `${mb < 10 ? mb.toFixed(1) : Math.round(mb)} MB`;
@@ -18,7 +16,7 @@ const pageList = (pages) => {
 
 // Every pattern in the brochure at a glance, for visitors who came for the
 // photos rather than the pages.
-const Gallery = ({ title, images, onOpen, onClose, paused }) => {
+const Gallery = ({ title, images, asset, onOpen, onClose, paused }) => {
   const photos = images.patterns.reduce((n, p) => n + p.views.length, 0);
 
   useEffect(() => {
@@ -46,8 +44,7 @@ const Gallery = ({ title, images, onOpen, onClose, paused }) => {
           </div>
           <a
             className={styles.zip}
-            href={`${PUBLIC}${images.zip.url}`}
-            download={images.zip.filename}
+            href={asset(images.zip.url, images.zip.filename)}
           >
             ↓ Download all ({formatMB(images.zip.bytes)} ZIP)
           </a>
@@ -62,7 +59,7 @@ const Gallery = ({ title, images, onOpen, onClose, paused }) => {
               <button className={styles.card} onClick={() => onOpen(i)}>
                 <span className={styles.thumb}>
                   <img
-                    src={`${PUBLIC}${p.views[p.cover ?? 0].thumb}`}
+                    src={asset(p.views[p.cover ?? 0].thumb)}
                     alt=""
                     loading="lazy"
                     draggable={false}

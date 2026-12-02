@@ -35,7 +35,12 @@ const STATIC_ROUTES = [
     description:
       "Founded in 1993, Sutong Tire Resources sources globally and distributes from Brookshire TX, Anderson IN and Vaughan ON.",
   },
-  // /catalog withdrawn 2026-12-01 with the brochures; see src/App.js.
+  {
+    route: "/catalog",
+    title: `Tire Catalog & Brochures — ${BRAND}`,
+    description:
+      "Brochures for Synergy, Long March, Super Cargo, RoadOne, Hemisphere, Hi-Run, Caraway and Wolf Pack — medium truck, trailer, passenger, L&G, ATV/UTV and tube.",
+  },
   {
     route: "/careers",
     title: `Careers — ${BRAND}`,
@@ -60,9 +65,13 @@ const STATIC_ROUTES = [
   },
 ];
 
-/** Brochure routes come from the meta.json each build_brochure.py run writes. */
+/**
+ * Brochure routes come from the meta.json each build_brochure.py run writes.
+ * The files themselves sit in private/ and are not published (OA hands them to
+ * visitors who verified an email), so the cover is not offered as og:image.
+ */
 function brochureRoutes() {
-  const dir = path.join(ROOT, "public", "brochures");
+  const dir = path.join(ROOT, "private", "brochures");
   if (!fs.existsSync(dir)) return [];
 
   return fs
@@ -76,7 +85,6 @@ function brochureRoutes() {
       route: `/brochures/${m.id}`,
       title: `${m.title} Brochure — ${BRAND}`,
       description: `${m.title} tire brochure from ${BRAND}: ${m.pages} pages of sizes, specifications and load ratings. Read online or download the PDF.`,
-      image: `/brochures/${m.id}/cover.jpg`,
       dirServed: true,
     }));
 }

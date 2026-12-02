@@ -1,0 +1,187 @@
+/* The gate stands where the flipbook will be, on the same dark stage. */
+.wrapper {
+  min-height: calc(100vh - 18rem);
+  padding: var(--space-7) var(--space-4);
+  background: #1f2937;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 48rem;
+  margin-top: var(--space-6);
+  background: var(--color-surface);
+  border-top: var(--border-accent);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-6) var(--space-6) var(--space-5);
+}
+
+.kicker {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-caption);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-brand-orange);
+}
+
+.heading {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-h4);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-primary);
+  line-height: var(--leading-snug);
+}
+
+.text {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-body);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-small);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-steel-100);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-body);
+  font-family: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  transition: border-color var(--duration-normal) var(--easing-standard),
+    box-shadow var(--duration-normal) var(--easing-standard);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-brand-blue);
+  box-shadow: 0 0 0 3px rgba(40, 58, 142, 0.15);
+}
+
+.code {
+  max-width: 20rem;
+  font-size: var(--font-h4);
+  letter-spacing: 0.4em;
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-small);
+  color: var(--color-error);
+}
+
+.button {
+  display: inline-block;
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-brand-blue);
+  color: var(--color-text-on-dark);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  font-size: var(--font-small);
+  box-shadow: var(--shadow-sm);
+  transition: background var(--duration-normal) var(--easing-standard);
+}
+
+.button:hover:not(:disabled) {
+  background: var(--color-brand-orange);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-brand-orange);
+  outline-offset: 3px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: var(--font-small);
+  color: var(--color-brand-blue);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link:disabled {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+.fine {
+  margin: var(--space-5) 0 0;
+  padding-top: var(--space-3);
+  border-top: var(--border-hairline);
+  font-size: var(--font-caption);
+  line-height: var(--leading-normal);
+  color: var(--color-text-muted);
+}
+
+.fine a {
+  color: var(--color-brand-blue);
+}
+
+.quiet {
+  margin-top: var(--space-7);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-body);
+}
+
+.signedIn {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: #1f2937;
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-caption);
+  text-align: center;
+}
+
+.signedIn .link {
+  font-size: var(--font-caption);
+  color: var(--color-text-on-dark);
+}
+
+@media (max-width: 640px) {
+  .wrapper {
+    min-height: calc(100vh - 15rem);
+    padding: var(--space-5) var(--space-3);
+  }
+
+  .card {
+    margin-top: 0;
+    padding: var(--space-5) var(--space-4) var(--space-4);
+  }
+}

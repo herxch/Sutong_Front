@@ -11,8 +11,6 @@ import Gallery, { formatMB } from "./Gallery";
 import Lightbox from "./Lightbox";
 import styles from "./Flipbook.module.css";
 
-const PUBLIC = process.env.PUBLIC_URL || "";
-
 // A US Letter page is 0.773 as wide as it is tall.
 const PAGE_RATIO = 0.773;
 // Halo kept around the book: a dragged page corner may swing this far out
@@ -63,7 +61,7 @@ const Page = forwardRef(({ src, number, hotspot, label, onZoom }, ref) => {
 });
 Page.displayName = "BrochurePage";
 
-const Flipbook = ({ brochure }) => {
+const Flipbook = ({ brochure, asset }) => {
   const bookRef = useRef(null);
   const wrapRef = useRef(null);
   const stageRef = useRef(null);
@@ -101,13 +99,18 @@ const Flipbook = ({ brochure }) => {
     return () => window.removeEventListener("resize", calc);
   }, [brochure.id]);
 
+  // The asset token is renewed every few hours; the URL builder changes with
+  // it, but images.json need not be fetched again for that.
+  const assetRef = useRef(asset);
+  assetRef.current = asset;
+
   useEffect(() => {
     setImages(null);
     setViewer(null);
     setGalleryOpen(false);
     if (!brochure.imagesUrl) return undefined;
     let alive = true;
-    fetch(`${PUBLIC}${brochure.imagesUrl}`)
+    fetch(assetRef.current(brochure.imagesUrl))
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => alive && d?.patterns?.length && setImages(d))
       .catch(() => {});
@@ -139,9 +142,11 @@ const Flipbook = ({ brochure }) => {
   const pageUrls = Array.from(
     { length: brochure.pages },
     (_, i) =>
-      `${PUBLIC}${brochure.basePath}/page-${String(i + 1).padStart(2, "0")}.${
-        brochure.ext
-      }`
+      asset(
+        `${brochure.basePath}/page-${String(i + 1).padStart(2, "0")}.${
+          brochure.ext
+        }`
+      )
   );
 
   const flipNext = useCallback(
@@ -310,8 +315,7 @@ const Flipbook = ({ brochure }) => {
                       <a
                         key={`${logo.label}-${fmt}`}
                         className={styles.menuItem}
-                        href={`${PUBLIC}${logo[fmt]}`}
-                        download={`${logo.label} logo.${fmt}`}
+                        href={asset(logo[fmt], `${logo.label} logo.${fmt}`)}
                         onClick={() => setLogoOpen(false)}
                       >
                         {brochure.logos.length > 1 && `${logo.label} · `}
@@ -327,7 +331,7 @@ const Flipbook = ({ brochure }) => {
         {brochure.pdfUrl && (
           <a
             className={styles.btn}
-            href={`${PUBLIC}${brochure.pdfUrl}`}
+            href={asset(brochure.pdfUrl)}
             target="_blank"
             rel="noreferrer"
           >
@@ -345,8 +349,7 @@ const Flipbook = ({ brochure }) => {
             </button>
             <a
               className={styles.btn}
-              href={`${PUBLIC}${images.zip.url}`}
-              download={images.zip.filename}
+              href={asset(images.zip.url, images.zip.filename)}
             >
               ↓ All Photos ({formatMB(images.zip.bytes)})
             </a>
@@ -369,6 +372,7 @@ const Flipbook = ({ brochure }) => {
         <Gallery
           title={brochure.title}
           images={images}
+          asset={asset}
           onOpen={setViewer}
           onClose={() => setGalleryOpen(false)}
           paused={viewer !== null}
@@ -378,6 +382,7 @@ const Flipbook = ({ brochure }) => {
         <Lightbox
           key={viewer}
           pattern={images.patterns[viewer]}
+          asset={asset}
           title={brochure.title}
           onClose={() => setViewer(null)}
           onGoToPage={goToPage}
