@@ -89,38 +89,6 @@ function brochureRoutes() {
     }));
 }
 
-/**
- * Paths of ours that now live on another site (src/components/config/
- * redirects.json): a tiny page of their own that forwards at once, so the
- * visitor is not first handed the whole app and then sent to the home page.
- * Not in the sitemap, and marked noindex.
- */
-function redirects() {
-  const file = path.join(ROOT, "src", "components", "config", "redirects.json");
-  return JSON.parse(fs.readFileSync(file, "utf8"));
-}
-
-function redirectPage({ to, title }) {
-  const href = escape(to);
-  return [
-    "<!doctype html>",
-    '<html lang="en">',
-    "<head>",
-    '<meta charset="utf-8" />',
-    `<title>${escape(title)} — ${escape(BRAND)}</title>`,
-    '<meta name="robots" content="noindex" />',
-    `<meta http-equiv="refresh" content="0; url=${href}" />`,
-    `<link rel="canonical" href="${href}" />`,
-    `<script>location.replace(${JSON.stringify(to)});</script>`,
-    "</head>",
-    "<body>",
-    `<p>Taking you to <a href="${href}">${escape(title.toLowerCase())}</a>…</p>`,
-    "</body>",
-    "</html>",
-    "",
-  ].join("\n");
-}
-
 function warrantyRoutes() {
   const file = path.join(ROOT, "src", "components", "config", "warranty.json");
   return JSON.parse(fs.readFileSync(file, "utf8")).map((w) => ({
@@ -200,12 +168,6 @@ function main() {
     fs.writeFileSync(dest, html);
   }
 
-  for (const r of redirects()) {
-    const dest = path.join(BUILD, r.route, "index.html");
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.writeFileSync(dest, redirectPage(r));
-  }
-
   const today = new Date().toISOString().slice(0, 10);
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -233,7 +195,7 @@ function main() {
   console.log(
     `prerender: ${pages.length} routes (${STATIC_ROUTES.length} static, ` +
       `${brochureRoutes().length} brochures, ${warrantyRoutes().length} warranties)` +
-      ` + ${redirects().length} redirect page(s) + sitemap.xml + robots.txt`
+      " + sitemap.xml + robots.txt"
   );
 }
 

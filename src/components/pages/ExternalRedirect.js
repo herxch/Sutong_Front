@@ -2,8 +2,11 @@ import { useEffect } from "react";
 
 /**
  * A path of ours that now lives on another site (config/redirects.json).
- * Normally the static page prerender writes for it answers first and the app
- * never loads; this covers anything that reaches the app anyway.
+ *
+ * The forward has to happen here, in the app. Amplify's rewrite rule answers
+ * every extension-less path outside /brochures/ and /warranty/ with
+ * index.html before any file of that name is looked at, so a static page
+ * written for the path would never be served.
  */
 const ExternalRedirect = ({ to, title }) => {
   useEffect(() => {
