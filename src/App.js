@@ -32,6 +32,9 @@ const App = () => (
           <Route path="/contact" element={<ContactPage />} />
           {/* Opens after an email check; see layouts/Brochure/BrochureGate.js */}
           <Route path="/brochures/:id" element={<BrochurePage />} />
+          {/* Old links straight to a file (/brochures/<id>/source.pdf, which
+              Google indexed and people emailed) land on that brochure's gate. */}
+          <Route path="/brochures/:id/*" element={<BrochurePage />} />
           <Route path="/warranty" element={<WarrantyPage />} />
           <Route path="/warranty/:id" element={<WarrantyDocPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
