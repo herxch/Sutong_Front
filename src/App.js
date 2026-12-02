@@ -4,6 +4,8 @@ import ErrorBoundary from "./components/ui/ErrorBoundary";
 import PageLoader from "./components/ui/PageLoader";
 import BackToTop from "./components/ui/BackToTop";
 import LegacyCatalogRedirect from "./components/pages/LegacyCatalogRedirect";
+import ExternalRedirect from "./components/pages/ExternalRedirect";
+import REDIRECTS from "./components/config/redirects.json";
 
 const MainPage = lazy(() => import("./components/pages/MainPage"));
 const AboutPage = lazy(() => import("./components/pages/AboutPage"));
@@ -37,6 +39,16 @@ const App = () => (
           <Route path="/brochures/:id/*" element={<BrochurePage />} />
           <Route path="/warranty" element={<WarrantyPage />} />
           <Route path="/warranty/:id" element={<WarrantyDocPage />} />
+          {/* Paths of ours that now live elsewhere; see config/redirects.json. */}
+          {REDIRECTS.flatMap((r) =>
+            [r.route, `${r.route}/*`].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={<ExternalRedirect to={r.to} title={r.title} />}
+              />
+            ))
+          )}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

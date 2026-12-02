@@ -1,0 +1,8 @@
+[
+  {
+    "route": "/tire-registration",
+    "to": "https://register.cimstireregistration.com/?id=sutong",
+    "title": "Tire Registration",
+    "note": "TireWeb's dealer ordering sites (S&S Tire, Southern Tire Mart and others) link our brand's tire registration to sutongctr.com/tire-registration/, a page the old site had; about 11 people a month followed it to the home page (Jul-Dec 2026). CIMS runs the registration."
+  }
+]
