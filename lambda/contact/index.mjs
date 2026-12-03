@@ -1,7 +1,7 @@
 /**
- * Shared contact form handler for sutongctr.com, synergytire.com and
- * hemispheretires.com. Validates input, verifies reCAPTCHA server-side, and
- * relays the message through Mailgun.
+ * Shared contact form handler for sutongctr.com, synergytire.com,
+ * hemispheretires.com and pinnacletire.com. Validates input, verifies
+ * reCAPTCHA server-side, and relays the message through Mailgun.
  *
  * Deployed as a Lambda Function URL. Each site proxies to it from /api/contact
  * via an Amplify rewrite, so requests arrive same-origin.
@@ -14,18 +14,23 @@
  * Required environment variables:
  *   MAILGUN_API_KEY    Mailgun private API key
  *   MAILGUN_DOMAIN     verified sending domain, e.g. relay.sutongctr.com
- *   RECAPTCHA_SECRET   reCAPTCHA secret (one key covers all three domains)
- *   TO_EMAIL           where submissions land
+ *   RECAPTCHA_SECRET   reCAPTCHA secret (one key covers every site's domain)
+ *   TO_EMAIL           where submissions land, unless the site has its own
  *   FROM_EMAIL         bare address, e.g. no-reply@relay.sutongctr.com
  * Optional:
  *   MAILGUN_BASE_URL   https://api.eu.mailgun.net for EU accounts
  *                      (default https://api.mailgun.net)
+ *   PINNACLE_TO_EMAIL  where pinnacletire.com submissions land (Mike Burns
+ *                      looks after Pinnacle); falls back to TO_EMAIL
  */
 
+// `label` names the site in the From line and the subject prefix. `toEnv`, when
+// present, names the environment variable holding that site's own recipient.
 const SITES = {
-  sutong: "Sutong Website Contact Form",
-  synergy: "Synergy Tire Website",
-  hemisphere: "Hemisphere Tires Website",
+  sutong: { label: "Sutong Website Contact Form" },
+  synergy: { label: "Synergy Tire Website" },
+  hemisphere: { label: "Hemisphere Tires Website" },
+  pinnacle: { label: "Pinnacle Tires Website", toEnv: "PINNACLE_TO_EMAIL" },
 };
 const DEFAULT_SITE = "sutong";
 
@@ -93,9 +98,12 @@ const validate = (data) => {
     errors.push("email is invalid");
   }
   // Length-check everything present, not just the required fields, so an
-  // oversized optional field cannot pad the message body.
+  // oversized optional field cannot pad the message body. The reCAPTCHA token
+  // is exempt: it runs to hundreds of characters and goes only to Google, never
+  // into the mail. Held to the 200-character default, it failed every real
+  // submission from all three sites between 2026-07-20 and 2026-12-02.
   for (const [field, value] of Object.entries(data)) {
-    if (field === "source" || typeof value !== "string") continue;
+    if (field === "source" || field === "g-recaptcha-response" || typeof value !== "string") continue;
     const limit = MAX_LENGTH[field] ?? DEFAULT_MAX_LENGTH;
     if (value.length > limit) errors.push(`${field} exceeds ${limit} characters`);
   }
@@ -149,7 +157,7 @@ const sendMail = async (data, meta) => {
 
   const form = new URLSearchParams({
     from: `${meta.siteLabel} <${fromAddress}>`,
-    to: process.env.TO_EMAIL,
+    to: meta.to,
     subject: `[${meta.siteLabel}] ${subject}`,
     text: buildBody(data, meta),
     // Lets staff reply straight to the sender from their mail client.
@@ -232,14 +240,18 @@ export const handler = async (event) => {
     return json(502, { error: "Could not verify reCAPTCHA" });
   }
 
-  // Only picks the label and subject prefix, so an unrecognised value is
-  // harmless — the recipient is fixed by TO_EMAIL either way.
-  const siteLabel = SITES[body.source] ?? SITES[DEFAULT_SITE];
+  // Picks the label and, for a site with its own recipient, the inbox. An
+  // unrecognised value falls back to the default site, so a submitter can only
+  // ever reach one of the inboxes configured here.
+  const site = SITES[body.source] ?? SITES[DEFAULT_SITE];
+  const siteLabel = site.label;
+  const to = (site.toEnv && process.env[site.toEnv]) || process.env.TO_EMAIL;
 
   try {
     const result = await sendMail(body, {
       ip,
       siteLabel,
+      to,
       timestamp: new Date().toISOString(),
       userAgent: event.headers?.["user-agent"] ?? "unknown",
     });
