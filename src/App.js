@@ -32,11 +32,7 @@ const App = () => (
           <Route path="/careers" element={<CareersPage />} />
           <Route path="/news" element={<NewsPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          {/* Opens after an email check; see layouts/Brochure/BrochureGate.js */}
           <Route path="/brochures/:id" element={<BrochurePage />} />
-          {/* Old links straight to a file (/brochures/<id>/source.pdf, which
-              Google indexed and people emailed) land on that brochure's gate. */}
-          <Route path="/brochures/:id/*" element={<BrochurePage />} />
           <Route path="/warranty" element={<WarrantyPage />} />
           <Route path="/warranty/:id" element={<WarrantyDocPage />} />
           {/* Paths of ours that now live elsewhere; see config/redirects.json. */}

@@ -15,13 +15,6 @@
   border-bottom: var(--border-accent);
 }
 
-.brandsNote {
-  margin: var(--space-4) auto 0;
-  text-align: center;
-  font-size: var(--font-small);
-  color: var(--color-text-muted);
-}
-
 .brandsContainer {
   display: flex;
   flex-direction: column;

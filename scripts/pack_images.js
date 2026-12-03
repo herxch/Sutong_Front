@@ -1,28 +1,24 @@
 /**
- * Pack each brochure's original photos into one ZIP.
+ * Post-build step: pack each brochure's original photos into one ZIP.
  *
- * scripts/build_images.py writes private/brochures/<id>/images.json, whose
+ * scripts/build_images.py writes public/brochures/<id>/images.json, whose
  * zip.entries list every original photo (and the brand logos) with the path it
  * should have inside the archive. This writes those files, uncompressed, to
  * brochures/<id>/<id>-images.zip -- PNGs don't shrink, so storing them keeps
  * the size exact and the pack fast.
  *
- * Since 2026-12-02 the brochures are not part of the website build: OA serves
- * them from private/brochures on brochures.sutongctr.com to visitors who
- * verified an email. So the ZIPs go beside them there, and this is run by hand
- * on the server after a brochure changes -- not by postbuild.
- *
  * The ZIPs are build output rather than source: committing them would put
- * every photo in git twice (gitignored).
+ * every photo in git twice.
  *
- *   node scripts/pack_images.js          # into private/brochures/
+ *   node scripts/pack_images.js          # into build/ -- what postbuild runs
+ *   node scripts/pack_images.js public   # into public/, for `npm start`; gitignored
  */
 
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
-const OUT = path.join(ROOT, process.argv[2] || "private");
+const OUT = path.join(ROOT, process.argv[2] || "build");
 
 const CRC_TABLE = new Uint32Array(256).map((_, n) => {
   let c = n;

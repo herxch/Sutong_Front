@@ -91,9 +91,6 @@ const Catalog = () => {
   return (
     <div className={styles.brands}>
       <h1 className={styles.brandsTitle}>OUR BRANDS</h1>
-      <p className={styles.brandsNote}>
-        Brochures open after a quick email check.
-      </p>
       <div className={styles.brandsContainer}>
         {BRANDS.map((brand) => (
           <BrandCard key={brand.id} brand={brand} />

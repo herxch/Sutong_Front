@@ -3,10 +3,10 @@
 Reads the photo folders listed in scripts/brochure_images.json, works out which
 brochure page shows which pattern, and writes:
 
-  private/brochures/<owner>/images/<pattern>/<view>.png         original, byte for byte
-  private/brochures/<owner>/images/<pattern>/<view>.webp        1280px, for the viewer
-  private/brochures/<owner>/images/<pattern>/<view>.thumb.webp  400px, for the gallery
-  private/brochures/<id>/images.json                            what the Flipbook reads
+  public/brochures/<owner>/images/<pattern>/<view>.png         original, byte for byte
+  public/brochures/<owner>/images/<pattern>/<view>.webp        1280px, for the viewer
+  public/brochures/<owner>/images/<pattern>/<view>.thumb.webp  400px, for the gallery
+  public/brochures/<id>/images.json                            what the Flipbook reads
 
 <owner> is the brochure whose `source` folder a photo came from; a brochure
 that borrows another's photos points at the owner's copies instead of storing

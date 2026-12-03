@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./Lightbox.module.css";
 
+const PUBLIC = process.env.PUBLIC_URL || "";
+
 // Every photo of one tire pattern: the angles step with the arrows or the strip
 // below, each can be zoomed, and each downloads as the original PNG.
-const Lightbox = ({ pattern, title, asset, onClose, onGoToPage }) => {
+const Lightbox = ({ pattern, title, onClose, onGoToPage }) => {
   const [index, setIndex] = useState(pattern.cover ?? 0);
   const [zoomed, setZoomed] = useState(false);
   const [pos, setPos] = useState({ x: 0, y: 0 });
@@ -83,7 +85,7 @@ const Lightbox = ({ pattern, title, asset, onClose, onGoToPage }) => {
       <img
         key={view.src}
         className={`${styles.img} ${zoomed ? styles.zoomed : ""}`}
-        src={asset(view.src)}
+        src={`${PUBLIC}${view.src}`}
         width={view.w}
         height={view.h}
         alt={`${pattern.label} ${view.label}`.trim()}
@@ -122,7 +124,7 @@ const Lightbox = ({ pattern, title, asset, onClose, onGoToPage }) => {
                 onClick={() => show(i)}
                 aria-label={`Photo ${i + 1}${v.label ? ` (${v.label})` : ""}`}
               >
-                <img src={asset(v.thumb)} alt="" draggable={false} />
+                <img src={`${PUBLIC}${v.thumb}`} alt="" draggable={false} />
               </button>
             ))}
           </div>
@@ -130,7 +132,8 @@ const Lightbox = ({ pattern, title, asset, onClose, onGoToPage }) => {
         <div className={styles.actions}>
           <a
             className={styles.action}
-            href={asset(view.original, view.filename)}
+            href={`${PUBLIC}${view.original}`}
+            download={view.filename}
           >
             ↓ Download photo ({(view.bytes / 1e6).toFixed(1)} MB)
           </a>

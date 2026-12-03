@@ -8,8 +8,7 @@
     transform var(--duration-normal) var(--easing-standard);
 }
 
-.brand a,
-.brand .tile {
+.brand a {
   display: flex;
   align-items: center;
   justify-content: center;

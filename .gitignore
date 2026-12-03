@@ -34,4 +34,4 @@ __pycache__/
 /.access-logs
 
 # brochure photo ZIPs are built by scripts/pack_images.js, never committed
-/private/brochures/*/*-images.zip
+/public/brochures/*/*-images.zip
